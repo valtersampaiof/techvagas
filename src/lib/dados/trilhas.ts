@@ -37,6 +37,18 @@ export const TRILHAS: Trilha[] = [
     ],
   },
   {
+    slug: "java-iniciante",
+    nome: "Java para quem está começando (com certificados)",
+    descricao: "Primeiros passos em Java, com cursos que dão certificado, até estar pronto para a prova Oracle de iniciante e para vagas de estágio e júnior.",
+    passos: [
+      { habilidade: "logica", ate: "iniciante" },
+      { habilidade: "java", ate: "intermediario" },
+      { habilidade: "git", ate: "iniciante" },
+      { habilidade: "sql", ate: "iniciante" },
+      { habilidade: "testes", ate: "iniciante" },
+    ],
+  },
+  {
     slug: "frontend",
     nome: "Desenvolvedor front-end e web",
     descricao: "Para quem quer construir a parte que as pessoas veem e usam nos sites e aplicativos.",

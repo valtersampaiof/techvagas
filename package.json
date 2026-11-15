@@ -13,6 +13,9 @@
     "vagas:atualizar": "tsx --env-file-if-exists=.env scripts/atualizar-vagas.ts",
     "alertas:enviar": "tsx --env-file-if-exists=.env scripts/enviar-alertas.ts",
     "banco:preparar": "tsx --env-file-if-exists=.env scripts/preparar-banco.ts && tsx --env-file-if-exists=.env prisma/seed.ts",
+    "cursos:validar": "tsx scripts/validar-cursos.ts",
+    "cursos:gerar-coursera": "tsx scripts/gerar-cursos-coursera.ts",
+    "cursos:gerar-microsoft": "tsx scripts/gerar-cursos-microsoft.ts",
     "cursos:verificar-links": "tsx scripts/verificar-links.ts"
   },
   "dependencies": {

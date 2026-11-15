@@ -179,7 +179,7 @@ export const CURSOS_PLENO_SENIOR: CursoBase[] = [
     gratuito: false, preco: UDEMY, cargaHoraria: 9, nivel: "iniciante", certificado: true,
     descricao: "Fundamentos de Go e programação concorrente, com projetos. Em inglês.",
     habilidades: [["golang", "intermediario"], ["logica", "intermediario"], ["ingles", "intermediario"]] },
-  { titulo: "Go Expert", instituicao: "Full Cycle", link: "https://fullcycle.com.br/go-expert/",
+  { titulo: "Go Expert", instituicao: "Full Cycle", link: "https://fullcycle.com.br/",
     gratuito: false, preco: "Pago (curso por turma)", cargaHoraria: 100, nivel: "intermediario", certificado: true,
     descricao: "Curso brasileiro de Go para back-end: APIs, gRPC, filas, banco de dados e Docker.",
     habilidades: [["golang", "avancado"], ["api-rest", "intermediario"], ["arquitetura", "intermediario"], ["docker", "iniciante"]] },

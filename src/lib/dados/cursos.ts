@@ -1,6 +1,9 @@
 import type { Nivel } from "../niveis";
+import { CURSOS_COURSERA } from "./cursos-coursera";
 import { CURSOS_EXTRA } from "./cursos-extra";
 import { CURSOS_GESTAO } from "./cursos-gestao";
+import { CURSOS_JAVA } from "./cursos-java";
+import { CURSOS_MICROSOFT } from "./cursos-microsoft";
 import { CURSOS_MAIS } from "./cursos-mais";
 import { CURSOS_PLENO_SENIOR, ETIQUETAS_EXTRAS } from "./cursos-pleno-senior";
 
@@ -587,6 +590,6 @@ function semInglesDeIdioma(curso: CursoBase): CursoBase {
   return { ...curso, habilidades: curso.habilidades.filter(([slug]) => slug !== "ingles") };
 }
 
-export const CURSOS: CursoBase[] = [...CURSOS_BASE, ...CURSOS_EXTRA, ...CURSOS_MAIS, ...CURSOS_PLENO_SENIOR, ...CURSOS_GESTAO]
+export const CURSOS: CursoBase[] = [...CURSOS_BASE, ...CURSOS_EXTRA, ...CURSOS_MAIS, ...CURSOS_PLENO_SENIOR, ...CURSOS_GESTAO, ...CURSOS_JAVA, ...CURSOS_MICROSOFT, ...CURSOS_COURSERA]
   .map(comEtiquetasExtras)
   .map(semInglesDeIdioma);
