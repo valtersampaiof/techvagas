@@ -111,7 +111,7 @@ export function EditorDePerfil({ catalogo, inicial, curso, cidade, acao }: Props
         <div className="mt-4 space-y-5">
           {porArea.map(([area, itens]) => (
             <div key={area}>
-              <h3 className="text-xs font-semibold uppercase tracking-wide text-slate-500">{area}</h3>
+              <h3 className="text-sm font-semibold text-slate-700">{area}</h3>
               <ul className="mt-2 grid gap-2 sm:grid-cols-2">
                 {itens.map((h) => {
                   const marcada = h.slug in marcadas;

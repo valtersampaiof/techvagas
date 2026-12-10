@@ -15,7 +15,7 @@ type Props = {
 };
 
 const campo = "mt-1 w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm";
-const rotulo = "block text-xs font-semibold uppercase tracking-wide text-slate-500";
+const rotulo = "block text-sm font-medium text-slate-700";
 
 export function FormularioDeAlerta({ acao, areas, inicial }: Props) {
   const [estado, criar, pendente] = useActionState(acao, undefined);
@@ -68,7 +68,7 @@ export function FormularioDeAlerta({ acao, areas, inicial }: Props) {
       {estado?.ok && <p role="status" className="rounded-xl ring-1 ring-inset ring-emerald-100 bg-emerald-50 px-3 py-2 text-sm text-emerald-800">{estado.ok}</p>}
 
       <button disabled={pendente} className="btn-primario">
-        {pendente ? "Criando..." : "🔔 Criar alerta"}
+        {pendente ? "Criando..." : "Criar alerta"}
       </button>
     </form>
   );

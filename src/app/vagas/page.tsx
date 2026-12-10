@@ -165,7 +165,7 @@ export default async function PaginaDeVagas({ searchParams }: { searchParams: Pr
 
       <form className="cartao mt-6 divide-y divide-slate-100" method="get">
         <div className="flex flex-wrap items-end gap-3 p-4">
-          <input name="busca" defaultValue={filtros.busca} placeholder="🔍  Buscar por cargo ou empresa" aria-label="Buscar por cargo ou empresa" className={`${seletor} min-w-60 flex-1`} />
+          <input name="busca" defaultValue={filtros.busca} placeholder="Buscar por cargo ou empresa" aria-label="Buscar por cargo ou empresa" className={`${seletor} min-w-60 flex-1`} />
           <RegimeENivel contratoInicial={contrato ?? ""} tipoInicial={tipo ?? ""} classeDoSeletor={seletor} />
           <select name="modalidade" defaultValue={filtros.modalidade ?? ""} className={seletor} aria-label="Modalidade">
             <option value="">Qualquer modalidade</option>
@@ -206,7 +206,7 @@ export default async function PaginaDeVagas({ searchParams }: { searchParams: Pr
           </label>
           {atalhoDaCidade && !jaFiltrandoPelaCidadeDaPessoa && (
             <Link href={`/vagas?${atalhoDaCidade}`} className="rounded-full border border-indigo-300 bg-indigo-50 px-3 py-1.5 text-sm font-medium text-indigo-800 hover:bg-indigo-100">
-              📍 Usar minha cidade ({usuario?.cidade})
+              Usar minha cidade ({usuario?.cidade})
             </Link>
           )}
         </div>
@@ -260,7 +260,7 @@ export default async function PaginaDeVagas({ searchParams }: { searchParams: Pr
         <p className="mt-3 text-sm">
           <Link href={`/alertas?${new URLSearchParams(Object.entries({ uf: filtros.uf, cidade: filtros.cidade, tipo, contrato, area: filtros.area, salario: filtros.salario, somenteRegiao: filtros.somenteRegiao }).filter((e): e is [string, string] => !!e[1]))}`}
             className="font-medium text-indigo-700 underline">
-            🔔 Receber por e-mail as vagas novas com estes filtros
+            Receber por e-mail as vagas novas com estes filtros
           </Link>
         </p>
       )}

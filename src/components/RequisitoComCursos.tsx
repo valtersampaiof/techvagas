@@ -111,7 +111,7 @@ export function RequisitoComCursos({ nome, slug, cursos }: Props) {
           aria-label={`Cursos gratuitos de ${nome}`}
           className="absolute left-0 top-full z-30 mt-2 w-[min(24rem,calc(100vw-4rem))] cartao p-3 text-left font-normal shadow-xl"
         >
-          <p className="text-xs font-semibold uppercase tracking-wide text-indigo-600">Cursos gratuitos de {nome}</p>
+          <p className="text-sm font-semibold text-indigo-700">Cursos gratuitos de {nome}</p>
 
           {cursos.length > 0 ? (
             <ul className="mt-2 space-y-2">

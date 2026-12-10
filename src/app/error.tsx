@@ -11,7 +11,7 @@ export default function ErroDaPagina({ error, retry }: { error: Error & { digest
 
   return (
     <div className="mx-auto max-w-md py-10 text-center">
-      <p className="text-5xl" aria-hidden="true">🛠️</p>
+      
       <h1 className="mt-4 text-2xl font-bold">Algo deu errado por aqui</h1>
       <p className="mt-2 text-slate-600">
         Não foi culpa sua. Pode ser uma falha passageira: tente de novo em alguns instantes.

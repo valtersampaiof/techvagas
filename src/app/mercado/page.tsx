@@ -119,7 +119,7 @@ export default async function PaginaDeMercado({ searchParams }: { searchParams: 
                   </div>
                   <div className="mt-3 flex items-center gap-3">
                     <div className="h-2.5 flex-1 overflow-hidden rounded-full bg-slate-100" role="img" aria-label={`${pct(h.vagas)}% das vagas`}>
-                      <div className="h-full rounded-full bg-gradient-to-r from-indigo-500 to-violet-500" style={{ width: `${largura}%` }} />
+                      <div className="h-full rounded-full bg-indigo-600" style={{ width: `${largura}%` }} />
                     </div>
                     <span className="w-14 text-right text-sm font-bold text-slate-800">{pct(h.vagas)}%</span>
                   </div>

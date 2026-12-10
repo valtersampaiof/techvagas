@@ -108,7 +108,7 @@ export default async function PaginaDaVaga({ params }: Props) {
         )}
         {salario && (
           <p className="mt-4 rounded-lg bg-emerald-50 px-3 py-2 text-sm text-emerald-900">
-            <strong>💰 {salario}</strong>
+            <strong>{salario}</strong>
             <span className="block text-xs text-emerald-800">
               {vaga.salarioOrigem === "texto"
                 ? "Valor identificado no texto do anúncio. Confira na vaga original (pode variar por semestre, carga horária ou cidade)."

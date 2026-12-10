@@ -48,7 +48,7 @@ export function EtapaDaVaga({ vagaId, etapaInicial, anotacaoInicial = "", varian
   return (
     <div className={compacto ? "border-t border-slate-100 px-4 py-3" : ""}>
       <div className="flex flex-wrap items-center gap-2">
-        <label className="text-xs font-semibold uppercase tracking-wide text-slate-500" htmlFor={`etapa-${vagaId}`}>
+        <label className="text-sm font-medium text-slate-700" htmlFor={`etapa-${vagaId}`}>
           Minha candidatura
         </label>
         <select

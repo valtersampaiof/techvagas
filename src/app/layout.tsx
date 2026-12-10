@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Schibsted_Grotesk } from "next/font/google";
 import "./globals.css";
 import { Cabecalho, Marca } from "@/components/Cabecalho";
 import { enderecoDoSite } from "@/lib/email";
@@ -15,6 +16,8 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", title: "TechVagas — vagas de TI e cursos para chegar até elas", description: DESCRICAO },
 };
 
+const fonte = Schibsted_Grotesk({ subsets: ["latin"], variable: "--fonte-texto", display: "swap" });
+
 const linksDoRodape = [
   { href: "/vagas", rotulo: "Vagas" },
   { href: "/cursos", rotulo: "Cursos" },
@@ -27,7 +30,7 @@ const linksDoRodape = [
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="pt-BR" className="h-full antialiased">
+    <html lang="pt-BR" className={`${fonte.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col">
         <Cabecalho />
         <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-8">{children}</main>

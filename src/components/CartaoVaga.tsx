@@ -52,7 +52,7 @@ export function CartaoVaga({ vaga, percentual, salva, logado, rodape }: Props) {
           )}
           {salario && (
             <Etiqueta variante="salario" title="Valor informado no anúncio; confira na vaga original">
-              💰 {salario}
+              {salario}
             </Etiqueta>
           )}
           <Etiqueta variante={vaga.tipo === "indefinido" ? "neutra" : "nivel"}>{ROTULO_TIPO[vaga.tipo] ?? vaga.tipo}</Etiqueta>

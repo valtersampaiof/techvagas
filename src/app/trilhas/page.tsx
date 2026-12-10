@@ -49,7 +49,7 @@ export default async function PaginaDeTrilhas() {
                       <span className="text-slate-500">{pct}%</span>
                     </div>
                     <div className="mt-1 h-2 overflow-hidden rounded-full bg-slate-100">
-                      <div className="h-full rounded-full bg-gradient-to-r from-indigo-500 to-violet-500" style={{ width: `${Math.max(pct, 2)}%` }} />
+                      <div className="h-full rounded-full bg-indigo-600" style={{ width: `${Math.max(pct, 2)}%` }} />
                     </div>
                   </div>
                 ) : (

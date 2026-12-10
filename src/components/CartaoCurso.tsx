@@ -19,10 +19,10 @@ export function CartaoCurso({ curso, destaque, concluido, nivelDoTitulo = 3 }: P
       className="cartao relative flex h-full flex-col overflow-hidden p-5 transition duration-200 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-indigo-900/10"
     >
       <span
-        className={`absolute inset-x-0 top-0 h-1 ${curso.gratuito ? "bg-gradient-to-r from-emerald-400 to-teal-400" : "bg-gradient-to-r from-violet-400 to-fuchsia-400"}`}
+        className={`absolute inset-x-0 top-0 h-1 ${curso.gratuito ? "bg-emerald-500" : "bg-slate-300"}`}
         aria-hidden="true"
       />
-      {destaque && <p className="mb-1 text-xs font-semibold uppercase tracking-wide text-indigo-600">{destaque}</p>}
+      {destaque && <p className="mb-1 text-sm font-semibold text-indigo-700">{destaque}</p>}
       <div className="flex items-start justify-between gap-3">
         <Titulo className="font-semibold leading-snug text-slate-900">{curso.titulo}</Titulo>
         <span
@@ -37,8 +37,8 @@ export function CartaoCurso({ curso, destaque, concluido, nivelDoTitulo = 3 }: P
       <p className="mt-2 text-sm leading-relaxed text-slate-600">{curso.descricao}</p>
       <ul className="mt-3 flex flex-wrap gap-1.5">
         <li><Etiqueta variante="nivel">{ehNivel(curso.nivel) ? ROTULO_NIVEL[curso.nivel] : curso.nivel}</Etiqueta></li>
-        <li><Etiqueta>⏱ ≈ {curso.cargaHoraria} h</Etiqueta></li>
-        <li><Etiqueta variante={curso.certificado ? "salario" : "neutra"}>{curso.certificado ? "🎓 Com certificado" : "Sem certificado"}</Etiqueta></li>
+        <li><Etiqueta>≈ {curso.cargaHoraria} h</Etiqueta></li>
+        <li><Etiqueta variante={curso.certificado ? "salario" : "neutra"}>{curso.certificado ? "Com certificado" : "Sem certificado"}</Etiqueta></li>
       </ul>
       <p className="mt-2 text-xs text-slate-500">{curso.preco}</p>
       <div className="mt-auto flex flex-wrap items-start justify-between gap-3 pt-3">

@@ -5,18 +5,10 @@ import { sair } from "@/app/acoes";
 import { LinkDoMenu } from "./LinkDoMenu";
 
 export function Marca({ tamanho = "normal" }: { tamanho?: "normal" | "grande" }) {
-  const caixa = tamanho === "grande" ? "h-11 w-11 text-xl" : "h-8 w-8 text-base";
+  // Marca só tipográfica: o traço amarelo embaixo é o mesmo marca-texto que destaca "o que falta" nas vagas.
   return (
-    <span className="inline-flex items-center gap-2.5">
-      <span
-        className={`${caixa} inline-flex items-center justify-center rounded-xl bg-gradient-to-br from-indigo-500 to-violet-600 font-extrabold text-white shadow-md shadow-indigo-600/30`}
-        aria-hidden="true"
-      >
-        T
-      </span>
-      <span className={`font-extrabold tracking-tight text-slate-900 ${tamanho === "grande" ? "text-2xl" : "text-lg"}`}>
-        Tech<span className="text-indigo-600">Vagas</span>
-      </span>
+    <span className={`font-extrabold tracking-tight text-indigo-900 ${tamanho === "grande" ? "text-3xl" : "text-xl"}`}>
+      <span className="marca-texto">techvagas</span>
     </span>
   );
 }
@@ -26,7 +18,7 @@ export async function Cabecalho() {
   const totalSalvas = usuario ? await db.vagaSalva.count({ where: { usuarioId: usuario.id } }) : 0;
 
   return (
-    <header className="sticky top-0 z-40 border-b border-slate-200/70 bg-white/80 backdrop-blur-md">
+    <header className="sticky top-0 z-40 border-b border-stone-300/70 bg-[#f3f4f1]/95">
       <div className="mx-auto flex max-w-5xl flex-wrap items-center gap-x-5 gap-y-2 px-4 py-3">
         <Link href="/" aria-label="TechVagas, página inicial">
           <Marca />

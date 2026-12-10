@@ -1,14 +1,43 @@
 @import "tailwindcss";
 
 :root {
-  --background: #f5f6fb;
-  --foreground: #0f172a;
+  --background: #f3f4f1;
+  --foreground: #17211e;
 }
 
+/*
+ * Identidade: verde-pinheiro sóbrio + amarelo de marca-texto (só para "o que falta").
+ * As escalas indigo e violet do Tailwind são redefinidas para o verde, assim todas as telas mudam juntas.
+ */
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --color-marca-texto: #f7dc5b;
+  --font-sans: var(--fonte-texto), ui-sans-serif, system-ui, "Segoe UI", Roboto, Arial, sans-serif;
+
+  --color-indigo-50: #eef5f2;
+  --color-indigo-100: #d6eae2;
+  --color-indigo-200: #afd4c6;
+  --color-indigo-300: #7fb8a4;
+  --color-indigo-400: #4f9883;
+  --color-indigo-500: #2f7c67;
+  --color-indigo-600: #1f6754;
+  --color-indigo-700: #195444;
+  --color-indigo-800: #164437;
+  --color-indigo-900: #12382e;
+  --color-indigo-950: #0a211b;
+
+  --color-violet-50: #eef5f2;
+  --color-violet-100: #d6eae2;
+  --color-violet-200: #afd4c6;
+  --color-violet-300: #7fb8a4;
+  --color-violet-400: #4f9883;
+  --color-violet-500: #2f7c67;
+  --color-violet-600: #1f6754;
+  --color-violet-700: #195444;
+  --color-violet-800: #164437;
+  --color-violet-900: #12382e;
+  --color-violet-950: #0a211b;
 }
 
 html {
@@ -17,11 +46,6 @@ html {
 
 body {
   background-color: var(--background);
-  /* Dois brilhos suaves nos cantos: dão profundidade sem competir com o conteúdo. */
-  background-image:
-    radial-gradient(60rem 28rem at 8% -8%, rgb(99 102 241 / 0.12), transparent 70%),
-    radial-gradient(50rem 26rem at 100% 0%, rgb(139 92 246 / 0.1), transparent 70%);
-  background-repeat: no-repeat;
   color: var(--foreground);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
@@ -30,35 +54,41 @@ body {
 h1,
 h2,
 h3 {
-  letter-spacing: -0.02em;
+  letter-spacing: -0.015em;
 }
 
 ::selection {
-  background: rgb(99 102 241 / 0.25);
+  background: var(--color-marca-texto);
 }
 
 /* Foco visível para quem navega pelo teclado, igual em todo o site. */
 :where(a, button, input, select, textarea, summary):focus-visible {
-  outline: 2px solid rgb(99 102 241);
+  outline: 2px solid var(--color-indigo-600);
   outline-offset: 2px;
 }
 
+/* Destaque de marca-texto: um traço amarelo atrás do texto, como caneta no papel. */
+.marca-texto {
+  background: linear-gradient(transparent 55%, var(--color-marca-texto) 55%, var(--color-marca-texto) 92%, transparent 92%);
+  padding: 0 0.15em;
+}
+
 @layer components {
-  /* Superfície padrão: cartão branco com borda fina e sombra leve. */
+  /* Superfície padrão: folha branca com borda fina, sem sombra. */
   .cartao {
-    @apply rounded-2xl border border-slate-200/80 bg-white shadow-sm shadow-slate-900/5;
+    @apply rounded-lg border border-stone-300/70 bg-white;
   }
 
   .campo {
-    @apply w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-800 shadow-sm shadow-slate-900/5 transition placeholder:text-slate-400 hover:border-slate-400 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/25;
+    @apply w-full rounded-md border border-stone-300 bg-white px-3 py-2 text-sm text-slate-800 transition placeholder:text-slate-400 hover:border-stone-400 focus:border-indigo-600 focus:outline-none focus:ring-2 focus:ring-indigo-600/20;
   }
 
   .btn-primario {
-    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-gradient-to-b from-indigo-500 to-indigo-600 px-4 py-2 text-sm font-semibold text-white shadow-sm shadow-indigo-600/30 transition hover:from-indigo-600 hover:to-indigo-700 active:translate-y-px disabled:opacity-60;
+    @apply inline-flex items-center justify-center gap-2 rounded-md bg-indigo-700 px-4 py-2 text-sm font-semibold text-white transition hover:bg-indigo-800 active:translate-y-px disabled:opacity-60;
   }
 
   .btn-secundario {
-    @apply inline-flex items-center justify-center gap-2 rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-700 shadow-sm shadow-slate-900/5 transition hover:border-slate-400 hover:bg-slate-50 active:translate-y-px;
+    @apply inline-flex items-center justify-center gap-2 rounded-md border border-stone-300 bg-white px-4 py-2 text-sm font-semibold text-slate-800 transition hover:border-stone-400 hover:bg-stone-50 active:translate-y-px;
   }
 
   .titulo-de-pagina {
@@ -66,7 +96,7 @@ h3 {
   }
 
   .legenda {
-    @apply block text-xs font-semibold uppercase tracking-wide text-slate-500;
+    @apply block text-sm font-medium text-slate-700;
   }
 }
 
