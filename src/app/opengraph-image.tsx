@@ -4,7 +4,7 @@ export const alt = "TechVagas: vagas de TI e os cursos para chegar até elas";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-/** Imagem que aparece quando o link do site é compartilhado (WhatsApp, LinkedIn, etc.). */
+/** Imagem que aparece quando o link do site é compartilhado (WhatsApp, LinkedIn, etc.). Mesmo visual do site. */
 export default function ImagemDeCompartilhamento() {
   return new ImageResponse(
     (
@@ -16,31 +16,17 @@ export default function ImagemDeCompartilhamento() {
           flexDirection: "column",
           justifyContent: "center",
           padding: "0 90px",
-          color: "white",
-          background: "linear-gradient(135deg, #4f46e5 0%, #6d28d9 100%)",
+          color: "#12382e",
+          background: "#f3f4f1",
         }}
       >
-        <div style={{ display: "flex", alignItems: "center" }}>
-          <div
-            style={{
-              width: 84,
-              height: 84,
-              borderRadius: 22,
-              background: "white",
-              color: "#4f46e5",
-              fontSize: 56,
-              fontWeight: 800,
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-            }}
-          >
-            T
-          </div>
-          <div style={{ marginLeft: 24, fontSize: 56, fontWeight: 800 }}>TechVagas</div>
+        <div style={{ display: "flex", fontSize: 52, fontWeight: 800 }}>
+          <span style={{ background: "#f7dc5b", padding: "0 10px" }}>techvagas</span>
         </div>
-        <div style={{ marginTop: 48, fontSize: 70, fontWeight: 800, lineHeight: 1.1 }}>Toda vaga de TI mostra o que falta para você chegar lá.</div>
-        <div style={{ marginTop: 32, fontSize: 32, color: "#e0e7ff" }}>Estágio, CLT e PJ · do júnior à liderança · cursos para cada lacuna</div>
+        <div style={{ marginTop: 48, fontSize: 74, fontWeight: 800, lineHeight: 1.08, color: "#0a211b" }}>
+          Toda vaga de TI mostra o que falta para você chegar lá.
+        </div>
+        <div style={{ marginTop: 32, fontSize: 32, color: "#3f4f4a" }}>Vagas do estágio à liderança, em CLT e PJ, e os cursos para cada lacuna.</div>
       </div>
     ),
     { ...size },
