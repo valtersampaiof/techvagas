@@ -52,6 +52,12 @@
   "prisma": {
     "seed": "tsx prisma/seed.ts"
   },
+  "overrides": {
+    "@prisma/config": {
+      "effect": "^3.22.6",
+      "deepmerge-ts": "^8.0.2"
+    }
+  },
   "engines": {
     "node": ">=22.9"
   }
