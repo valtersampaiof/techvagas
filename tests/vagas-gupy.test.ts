@@ -1,7 +1,17 @@
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import { buscarPaginas, converterGupy } from "@/lib/vagas/fontes/gupy";
 import { normalizarVaga } from "@/lib/vagas/normalizar";
 import { HABILIDADES } from "@/lib/dados/habilidades";
+
+// Data fixa: as amostras têm prazo de inscrição (30/11/2026) e o código descarta vagas vencidas comparando
+// com a data de hoje. Sem isto, os testes passam a falhar sozinhos depois do prazo.
+beforeAll(() => {
+  vi.useFakeTimers({ toFake: ["Date"] });
+  vi.setSystemTime(new Date("2026-10-23T12:00:00Z"));
+});
+afterAll(() => {
+  vi.useRealTimers();
+});
 
 // Amostra no formato real devolvido por portal.gupy.io/api/job-search/jobs (campos conferidos em 23/10/2026).
 const vaga = (extra: Record<string, unknown> = {}) => ({
