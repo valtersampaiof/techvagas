@@ -24,37 +24,30 @@ export default async function PaginaDeTrilhas() {
         e as vagas passam a combinar mais com você.
       </p>
       {!usuario && (
-        <p className="mt-4 rounded-xl bg-indigo-50 px-4 py-3 text-sm text-indigo-900 ring-1 ring-inset ring-indigo-100">
+        <p className="mt-4 rounded-xl bg-indigo-100 px-4 py-3 text-sm text-indigo-900">
           <Link href="/cadastrar" className="font-semibold underline">Crie sua conta</Link> para acompanhar o seu progresso em cada trilha.
         </p>
       )}
 
-      <ul className="mt-6 grid gap-5 md:grid-cols-2">
+      <ul className="mt-6 space-y-3">
         {TRILHAS.map((t) => {
           const m = montarTrilha(t, catalogo, perfil, concluidos ?? new Set());
-          const pct = Math.round((m.concluidos / m.passos.length) * 100);
           return (
             <li key={t.slug}>
-              <Link
-                href={`/trilhas/${t.slug}`}
-                className="cartao flex h-full flex-col p-5 transition duration-200 hover:-translate-y-0.5 hover:border-indigo-300 hover:shadow-lg hover:shadow-indigo-900/10"
-              >
-                <h2 className="text-lg font-semibold text-slate-900">{t.nome}</h2>
-                <p className="mt-1 text-sm leading-relaxed text-slate-600">{t.descricao}</p>
-                <p className="mt-3 text-xs font-medium text-slate-500">{t.passos.length} passos</p>
-                {usuario ? (
-                  <div className="mt-auto pt-3">
-                    <div className="flex items-center justify-between text-xs font-semibold">
-                      <span className="text-indigo-700">{m.concluidos} de {m.passos.length} concluídos</span>
-                      <span className="text-slate-500">{pct}%</span>
-                    </div>
-                    <div className="mt-1 h-2 overflow-hidden rounded-full bg-slate-100">
-                      <div className="h-full rounded-full bg-indigo-600" style={{ width: `${Math.max(pct, 2)}%` }} />
-                    </div>
-                  </div>
-                ) : (
-                  <span className="mt-auto pt-3 text-sm font-semibold text-indigo-700">Ver a trilha →</span>
-                )}
+              <Link href={`/trilhas/${t.slug}`} className="cartao group block p-5 transition hover:border-indigo-600">
+                <h2 className="cartaz text-3xl group-hover:text-indigo-700">{t.nome}</h2>
+                <p className="mt-2 max-w-2xl text-sm leading-relaxed text-slate-600">{t.descricao}</p>
+                {/* Um espaço de figurinha por passo, na ordem; os concluídos aparecem colados. */}
+                <ol className="album mt-4 flex flex-wrap items-center gap-2" aria-hidden="true">
+                  {m.passos.map((p, i) => (
+                    <li key={p.passo.habilidade}>
+                      <span className={`${p.concluido ? "figurinha figurinha-tem" : "espaco"} h-11 w-9 justify-center !px-0`}>{i + 1}</span>
+                    </li>
+                  ))}
+                </ol>
+                <p className="mt-2 text-xs font-bold text-slate-600">
+                  {usuario ? `${m.concluidos} de ${m.passos.length} passos concluídos` : `${m.passos.length} passos`}
+                </p>
               </Link>
             </li>
           );

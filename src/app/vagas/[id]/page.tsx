@@ -80,8 +80,8 @@ export default async function PaginaDaVaga({ params }: Props) {
           <div className="flex items-start gap-4">
             <AvatarDaEmpresa empresa={vaga.empresa} tamanho="grande" />
             <div>
-              <h1 className="text-2xl font-bold leading-tight tracking-tight">{vaga.titulo}</h1>
-              <p className="mt-1 text-slate-600">{vaga.empresa} · {rotuloDoLocal(vaga)}</p>
+              <h1 className="cartaz text-4xl sm:text-5xl">{vaga.titulo}</h1>
+              <p className="mt-2 text-slate-600">{vaga.empresa}, {rotuloDoLocal(vaga)}</p>
             </div>
           </div>
           <div className="flex items-center gap-3">
@@ -90,7 +90,7 @@ export default async function PaginaDaVaga({ params }: Props) {
           </div>
         </div>
         {!vaga.ativa && (
-          <p className="mt-3 rounded-xl ring-1 ring-inset ring-rose-100 bg-rose-50 px-3 py-2 text-sm text-rose-800">
+          <p className="mt-3 rounded-xl bg-rose-100 px-3 py-2 text-sm text-rose-800">
             <strong>Possivelmente encerrada.</strong> Esta vaga não apareceu mais na fonte. Confirme no anúncio original antes de
             se candidatar.
           </p>
@@ -107,9 +107,9 @@ export default async function PaginaDaVaga({ params }: Props) {
           </p>
         )}
         {salario && (
-          <p className="mt-4 rounded-lg bg-emerald-50 px-3 py-2 text-sm text-emerald-900">
-            <strong>{salario}</strong>
-            <span className="block text-xs text-emerald-800">
+          <p className="mt-4 w-fit rounded-lg bg-gema px-3 py-2 text-sm text-tinta">
+            <strong className="cartaz block text-3xl">{salario}</strong>
+            <span className="mt-1 block max-w-md text-xs">
               {vaga.salarioOrigem === "texto"
                 ? "Valor identificado no texto do anúncio. Confira na vaga original (pode variar por semestre, carga horária ou cidade)."
                 : "Valor informado pela fonte do anúncio. Confira na vaga original."}
@@ -148,7 +148,7 @@ export default async function PaginaDaVaga({ params }: Props) {
 
       {semRequisitos ? (
         <section className="cartao p-5">
-          <h2 className="text-lg font-bold">O que a vaga pede</h2>
+          <h2 className="cartaz text-4xl">O que a vaga pede</h2>
           <p className="mt-2 text-sm text-slate-700">
             O resumo deste anúncio não cita tecnologias específicas, então <strong>não calculamos compatibilidade</strong>{" "}
             nem indicamos cursos para esta vaga. Abra a vaga original para ver os requisitos completos.
@@ -160,15 +160,15 @@ export default async function PaginaDaVaga({ params }: Props) {
         </section>
       ) : (
       <section>
-        <h2 className="text-lg font-bold">O que a vaga pede</h2>
+        <h2 className="cartaz text-4xl">O que a vaga pede</h2>
         {!logado && (
-          <p className="mt-2 rounded-xl ring-1 ring-inset ring-indigo-100 bg-indigo-50 px-4 py-3 text-sm text-indigo-900">
+          <p className="mt-2 rounded-xl bg-indigo-100 px-4 py-3 text-sm text-indigo-900">
             <Link href="/entrar" className="font-semibold underline">Entre</Link> ou{" "}
             <Link href="/cadastrar" className="font-semibold underline">crie sua conta</Link> para ver o que você já tem e o que falta.
           </p>
         )}
         {logado && !temPerfil && (
-          <p className="mt-2 rounded-xl ring-1 ring-inset ring-amber-100 bg-amber-50 px-4 py-3 text-sm text-amber-900">
+          <p className="mt-2 rounded-xl bg-gema/30 px-4 py-3 text-sm text-tinta">
             Seu perfil está sem habilidades. <Link href="/perfil" className="font-semibold underline">Envie seu currículo</Link>{" "}
             para comparar com esta vaga.
           </p>
@@ -176,25 +176,34 @@ export default async function PaginaDaVaga({ params }: Props) {
         <p className="mt-3 text-xs text-slate-500">
           Dica: passe o mouse (ou toque) no nome de uma habilidade para ver cursos gratuitos dela, sem sair desta página.
         </p>
-        <ul className="mt-2 divide-y divide-slate-100 cartao">
+        {/* A "página do álbum": figurinha colada é o que você tem; espaço tracejado é o que falta. */}
+        <ul className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {vaga.requisitos.map((r) => {
             const lacuna = compat.lacunas.find((l) => l.slug === r.slug);
             const tem = temPerfil && !lacuna;
             return (
-              <li key={r.slug} className="flex flex-wrap items-center justify-between gap-2 px-4 py-3 text-sm">
-                <span>
-                  <RequisitoComCursos nome={r.nome} slug={r.slug} cursos={cursosDoQuadro.get(r.slug) ?? []} /> · nível{" "}
-                  {rotuloNivel(r.nivelMinimo).toLowerCase()}{" "}
-                  <span className="text-slate-500">({r.obrigatorio ? "obrigatório" : "desejável"})</span>
+              <li
+                key={r.slug}
+                className={`rounded-xl p-4 text-sm ${
+                  tem
+                    ? "border-4 border-white bg-emerald-200 shadow-md shadow-indigo-950/20"
+                    : `border-2 border-dashed ${temPerfil ? "border-rose-400" : "border-indigo-300"}`
+                }`}
+              >
+                <span className="text-lg">
+                  <RequisitoComCursos nome={r.nome} slug={r.slug} cursos={cursosDoQuadro.get(r.slug) ?? []} />
                 </span>
+                <p className="mt-1 text-slate-700">
+                  Nível {rotuloNivel(r.nivelMinimo).toLowerCase()}, {r.obrigatorio ? "obrigatório" : "desejável"}
+                </p>
                 {temPerfil && (
-                  <span className={tem ? "font-semibold text-emerald-700" : "font-semibold text-rose-700"}>
+                  <p className={`mt-2 font-bold ${tem ? "text-emerald-900" : "text-rose-700"}`}>
                     {tem
-                      ? "✔ você tem"
+                      ? "Você tem"
                       : lacuna?.situacao === "nivel_abaixo"
-                        ? `✘ seu nível: ${rotuloNivel(lacuna.nivelAtual ?? "").toLowerCase()}`
-                        : "✘ falta"}
-                  </span>
+                        ? `Seu nível: ${rotuloNivel(lacuna.nivelAtual ?? "").toLowerCase()}`
+                        : "Falta"}
+                  </p>
                 )}
               </li>
             );
@@ -206,7 +215,7 @@ export default async function PaginaDaVaga({ params }: Props) {
 
       {!semRequisitos && lacunas.length > 0 && (
         <section>
-          <h2 className="text-lg font-bold">
+          <h2 className="cartaz text-4xl">
             {temPerfil ? "Cursos para chegar lá" : "Cursos para os requisitos desta vaga"}
           </h2>
           <p className="mt-1 text-sm text-slate-600">
@@ -215,7 +224,7 @@ export default async function PaginaDaVaga({ params }: Props) {
           </p>
 
           {rec.maisUteis.length > 0 && (
-            <div className="mt-4 rounded-xl border border-indigo-200 bg-indigo-50 p-4">
+            <div className="mt-4 rounded-xl bg-gema p-4">
               <h3 className="text-sm font-semibold text-indigo-900">Atalho: um curso, várias lacunas</h3>
               <ul className="mt-2 space-y-1 text-sm text-indigo-900">
                 {rec.maisUteis.map(({ curso, lacunasCobertas }) => (
@@ -254,7 +263,7 @@ export default async function PaginaDaVaga({ params }: Props) {
       )}
 
       {temPerfil && !semRequisitos && lacunas.length === 0 && (
-        <p className="rounded-xl ring-1 ring-inset ring-emerald-100 bg-emerald-50 px-4 py-3 text-emerald-800">
+        <p className="rounded-xl bg-emerald-200 px-4 py-3 font-bold text-tinta">
           Você cobre todos os requisitos desta vaga. Bom momento para se candidatar!
         </p>
       )}

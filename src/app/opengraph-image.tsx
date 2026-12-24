@@ -8,25 +8,15 @@ export const contentType = "image/png";
 export default function ImagemDeCompartilhamento() {
   return new ImageResponse(
     (
-      <div
-        style={{
-          width: "100%",
-          height: "100%",
-          display: "flex",
-          flexDirection: "column",
-          justifyContent: "center",
-          padding: "0 90px",
-          color: "#12382e",
-          background: "#f3f4f1",
-        }}
-      >
-        <div style={{ display: "flex", fontSize: 52, fontWeight: 800 }}>
-          <span style={{ background: "#f7dc5b", padding: "0 10px" }}>techvagas</span>
+      <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "center", padding: "0 80px", color: "#fff", background: "#2431a8" }}>
+        <div style={{ display: "flex" }}>
+          <span style={{ background: "#ffc71f", color: "#141a4a", border: "6px solid #fff", borderRadius: 12, padding: "4px 20px", fontSize: 44, fontWeight: 800, transform: "rotate(-3deg)" }}>
+            TechVagas
+          </span>
         </div>
-        <div style={{ marginTop: 48, fontSize: 74, fontWeight: 800, lineHeight: 1.08, color: "#0a211b" }}>
-          Toda vaga de TI mostra o que falta para você chegar lá.
-        </div>
-        <div style={{ marginTop: 32, fontSize: 32, color: "#3f4f4a" }}>Vagas do estágio à liderança, em CLT e PJ, e os cursos para cada lacuna.</div>
+        <div style={{ display: "flex", marginTop: 44, fontSize: 84, fontWeight: 800 }}>Tem, tem, tem,</div>
+        <div style={{ display: "flex", fontSize: 190, fontWeight: 800, lineHeight: 1, color: "#ffc71f" }}>falta.</div>
+        <div style={{ display: "flex", marginTop: 36, fontSize: 32 }}>Vagas de TI, o que falta no seu currículo e o curso que completa.</div>
       </div>
     ),
     { ...size },

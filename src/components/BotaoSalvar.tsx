@@ -44,11 +44,11 @@ export function BotaoSalvar({ vagaId, salvaInicial, logado, variante = "icone", 
 
   const base =
     variante === "icone"
-      ? "flex h-9 w-9 items-center justify-center rounded-full border text-lg leading-none"
-      : "inline-flex items-center gap-2 rounded-md border px-3 py-1.5 text-sm font-medium";
+      ? "flex h-9 w-9 items-center justify-center rounded-md border-2 text-lg leading-none"
+      : "inline-flex items-center gap-2 rounded-md border-2 px-3 py-1.5 text-sm font-bold";
   const cores = salva
-    ? "border-amber-300 bg-amber-50 text-amber-600 hover:bg-amber-100"
-    : "border-slate-300 bg-white text-slate-500 hover:border-amber-300 hover:text-amber-600";
+    ? "border-gema bg-gema text-tinta hover:brightness-95"
+    : "border-indigo-950/15 bg-white text-slate-600 hover:border-tinta hover:text-tinta";
 
   return (
     <button

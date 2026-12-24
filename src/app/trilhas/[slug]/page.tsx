@@ -36,7 +36,7 @@ export default async function PaginaDaTrilha({ params }: Props) {
       <Link href="/trilhas" className="inline-flex items-center gap-1 text-sm font-medium text-indigo-700 hover:text-indigo-900">← Todas as trilhas</Link>
 
       <header className="cartao p-6">
-        <h1 className="text-2xl font-bold tracking-tight">{trilha.nome}</h1>
+        <h1 className="titulo-de-pagina">{trilha.nome}</h1>
         <p className="mt-1 text-slate-600">{trilha.descricao}</p>
         {usuario ? (
           <div className="mt-4">
@@ -62,16 +62,16 @@ export default async function PaginaDaTrilha({ params }: Props) {
         {m.passos.map((p, i) => {
           const proximo = m.proximo === i;
           return (
-            <li key={p.passo.habilidade} className={`rounded-2xl p-5 ${proximo ? "bg-indigo-50/70 ring-2 ring-indigo-300" : p.concluido ? "bg-emerald-50/60 ring-1 ring-emerald-200" : "bg-white/60 ring-1 ring-slate-200"}`}>
+            <li key={p.passo.habilidade} className={`rounded-2xl p-5 ${proximo ? "bg-gema/30 ring-2 ring-gema" : p.concluido ? "bg-emerald-100" : "bg-white/60 ring-1 ring-indigo-950/10"}`}>
               <div className="flex flex-wrap items-center gap-3">
-                <span className={`inline-flex h-8 w-8 items-center justify-center rounded-full text-sm font-bold ${p.concluido ? "bg-emerald-500 text-white" : "bg-indigo-100 text-indigo-700"}`}>
+                <span className={`${p.concluido ? "figurinha figurinha-tem -rotate-2" : "espaco"} h-11 w-9 justify-center !px-0`}>
                   {p.concluido ? "✔" : i + 1}
                 </span>
                 <div>
-                  <h2 className="font-semibold text-slate-900">{nomeDaHabilidade(p.passo.habilidade)}</h2>
+                  <h2 className="text-lg font-bold">{nomeDaHabilidade(p.passo.habilidade)}</h2>
                   <p className="text-xs text-slate-500">Meta: chegar ao nível {ROTULO_NIVEL[p.passo.ate].toLowerCase()}</p>
                 </div>
-                {proximo && usuario && <span className="rounded-full bg-indigo-600 px-2.5 py-0.5 text-xs font-semibold text-white">Próximo passo</span>}
+                {proximo && usuario && <span className="rounded-sm bg-tinta px-2 py-0.5 text-xs font-bold text-white">Próximo passo</span>}
                 {p.motivoDaConclusao === "perfil" && <span className="rounded-full bg-emerald-100 px-2.5 py-0.5 text-xs font-semibold text-emerald-800">Você já tem esse nível</span>}
                 {p.motivoDaConclusao === "cursos" && <span className="rounded-full bg-emerald-100 px-2.5 py-0.5 text-xs font-semibold text-emerald-800">Cursos concluídos</span>}
               </div>

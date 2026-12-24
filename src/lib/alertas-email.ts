@@ -62,18 +62,18 @@ export function montarEmailDoAlerta(e: Entrada): MensagemDeEmail {
 
   const item = (l: (typeof linhas)[number]) =>
     `<li style="margin:0 0 14px 0">` +
-    `<a href="${escaparHtml(l.url)}" style="font-weight:600;color:#195444;text-decoration:none">${escaparHtml(l.titulo)}</a><br>` +
+    `<a href="${escaparHtml(l.url)}" style="font-weight:600;color:#2431a8;text-decoration:none">${escaparHtml(l.titulo)}</a><br>` +
     `<span style="color:#475569">${escaparHtml(l.onde)}</span>` +
     (l.detalhes.length ? `<br><span style="color:#475569;font-size:13px">${l.detalhes.map(escaparHtml).join(" · ")}</span>` : "") +
     `</li>`;
 
   const html =
-    `<div style="font-family:Arial,Helvetica,sans-serif;max-width:560px;margin:0 auto;color:#17211e;line-height:1.45">` +
+    `<div style="font-family:Arial,Helvetica,sans-serif;max-width:560px;margin:0 auto;color:#141a4a;line-height:1.45">` +
     `<p>Olá${primeiroNome ? `, ${escaparHtml(primeiroNome)}` : ""}!</p>` +
     `<p>Encontramos <strong>${total} ${plural(total, "vaga nova", "vagas novas")}</strong> para o seu alerta <em>${escaparHtml(e.alerta.nome)}</em>:</p>` +
     `<ol style="padding-left:20px">${linhas.map(item).join("")}</ol>` +
     (restantes > 0 ? `<p>… e mais ${restantes} ${plural(restantes, "vaga", "vagas")}.</p>` : "") +
-    `<p><a href="${escaparHtml(urlDaLista)}" style="display:inline-block;background:#195444;color:#fff;padding:10px 16px;border-radius:6px;text-decoration:none">Ver todas as vagas deste alerta</a></p>` +
+    `<p><a href="${escaparHtml(urlDaLista)}" style="display:inline-block;background:#2431a8;color:#fff;padding:10px 16px;border-radius:6px;text-decoration:none">Ver todas as vagas deste alerta</a></p>` +
     `<p style="font-size:12px;color:#64748b">Os dados vêm dos anúncios originais e podem ter mudado: confirme na vaga antes de se candidatar.<br>` +
     `<a href="${escaparHtml(urlDosAlertas)}" style="color:#64748b">Gerenciar alertas</a> · ` +
     `<a href="${escaparHtml(urlParaCancelar)}" style="color:#64748b">Cancelar este alerta</a></p></div>`;

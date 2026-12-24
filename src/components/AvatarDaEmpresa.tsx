@@ -1,12 +1,10 @@
 const CORES = [
-  "bg-indigo-100 text-indigo-700",
-  "bg-violet-100 text-violet-700",
-  "bg-sky-100 text-sky-700",
-  "bg-emerald-100 text-emerald-700",
-  "bg-amber-100 text-amber-700",
-  "bg-rose-100 text-rose-700",
-  "bg-teal-100 text-teal-700",
-  "bg-fuchsia-100 text-fuchsia-700",
+  "bg-indigo-600 text-white",
+  "bg-gema text-tinta",
+  "bg-emerald-700 text-white",
+  "bg-rose-600 text-white",
+  "bg-sky-700 text-white",
+  "bg-tinta text-white",
 ];
 
 /** A mesma empresa sempre ganha a mesma cor, para a lista ficar fácil de percorrer com o olhar. */
@@ -16,12 +14,15 @@ function corDe(nome: string): string {
   return CORES[soma % CORES.length];
 }
 
-/** Quadrado com a inicial da empresa (as vagas não trazem logotipo). */
+/** Figurinha com a inicial da empresa (as vagas não trazem logotipo). */
 export function AvatarDaEmpresa({ empresa, tamanho = "normal" }: { empresa: string; tamanho?: "normal" | "grande" }) {
   const inicial = empresa.match(/[\p{L}\p{N}]/u)?.[0]?.toUpperCase() ?? "?";
-  const caixa = tamanho === "grande" ? "h-14 w-14 text-2xl rounded-2xl" : "h-11 w-11 text-lg rounded-xl";
+  const caixa = tamanho === "grande" ? "h-20 w-16 text-5xl" : "h-14 w-11 text-3xl";
   return (
-    <span className={`${caixa} ${corDe(empresa)} inline-flex shrink-0 items-center justify-center font-bold`} aria-hidden="true">
+    <span
+      className={`${caixa} ${corDe(empresa)} cartaz inline-flex shrink-0 -rotate-3 items-center justify-center rounded-lg border-[3px] border-white shadow-md shadow-indigo-950/25`}
+      aria-hidden="true"
+    >
       {inicial}
     </span>
   );

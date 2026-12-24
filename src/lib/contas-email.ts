@@ -6,13 +6,13 @@ type Entrada = { nome: string; para: string; link: string };
 const primeiroNome = (nome: string) => nome.trim().split(/\s+/)[0] || "";
 
 function moldura(titulo: string, paragrafos: string[], botao: string, link: string, rodape: string): string {
-  return `<!doctype html><html lang="pt-BR"><body style="margin:0;background:#f3f4f1;font-family:Arial,Helvetica,sans-serif;color:#17211e">
+  return `<!doctype html><html lang="pt-BR"><body style="margin:0;background:#f1f3fa;font-family:Arial,Helvetica,sans-serif;color:#141a4a">
 <div style="max-width:520px;margin:0 auto;padding:24px">
-<p style="font-size:20px;font-weight:bold;color:#12382e;margin:0 0 16px"><span style="background:#f7dc5b;padding:0 4px">techvagas</span></p>
+<p style="font-size:20px;font-weight:bold;color:#1a226a;margin:0 0 16px"><span style="background:#ffc71f;padding:0 4px">techvagas</span></p>
 <div style="background:#ffffff;border:1px solid #d6d3d1;border-radius:8px;padding:24px">
 <h1 style="font-size:20px;margin:0 0 12px">${escaparHtml(titulo)}</h1>
 ${paragrafos.map((p) => `<p style="font-size:14px;line-height:1.5;margin:0 0 12px">${escaparHtml(p)}</p>`).join("\n")}
-<p style="margin:20px 0"><a href="${escaparHtml(link)}" style="background:#195444;color:#ffffff;text-decoration:none;padding:10px 18px;border-radius:6px;font-weight:bold;font-size:14px">${escaparHtml(botao)}</a></p>
+<p style="margin:20px 0"><a href="${escaparHtml(link)}" style="background:#2431a8;color:#ffffff;text-decoration:none;padding:10px 18px;border-radius:6px;font-weight:bold;font-size:14px">${escaparHtml(botao)}</a></p>
 <p style="font-size:12px;color:#64748b;margin:0 0 6px">Se o botão não funcionar, copie este endereço no navegador:<br>${escaparHtml(link)}</p>
 <p style="font-size:12px;color:#64748b;margin:0">${escaparHtml(rodape)}</p>
 </div></div></body></html>`;

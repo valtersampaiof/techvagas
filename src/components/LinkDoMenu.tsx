@@ -11,8 +11,8 @@ export function LinkDoMenu({ href, children }: { href: string; children: React.R
     <Link
       href={href}
       aria-current={ativo ? "page" : undefined}
-      className={`inline-flex items-center whitespace-nowrap rounded-md px-3 py-1.5 text-sm font-medium transition ${
-        ativo ? "bg-indigo-50 text-indigo-800 font-semibold" : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
+      className={`inline-flex items-center whitespace-nowrap px-2.5 py-1.5 text-sm underline-offset-8 ${
+        ativo ? "font-bold text-white underline decoration-gema decoration-4" : "text-indigo-100 hover:text-gema"
       }`}
     >
       {children}

@@ -83,7 +83,7 @@ export default async function PaginaDeVagasSalvas({ searchParams }: { searchPara
       ) : (
         <>
           <p className="mt-4 text-sm text-slate-600" aria-live="polite">{visiveis.length} vaga(s)</p>
-          <div className="mt-3 grid gap-4 md:grid-cols-2">
+          <div className="mt-3 space-y-3">
             {visiveis.map((a) => {
               const vaga = porId.get(a.vagaId);
               if (!vaga) return null;
@@ -94,6 +94,7 @@ export default async function PaginaDeVagasSalvas({ searchParams }: { searchPara
                   percentual={habilidades.length > 0 && vaga.requisitos.length > 0 ? calcularCompatibilidade(vaga.requisitos, habilidades).percentual : null}
                   salva
                   logado
+                  habilidades={habilidades}
                   rodape={<EtapaDaVaga vagaId={vaga.id} etapaInicial={a.etapa} anotacaoInicial={a.anotacao} />}
                 />
               );
