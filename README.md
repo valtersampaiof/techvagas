@@ -20,7 +20,7 @@ de quem procura com os requisitos de cada vaga e indica cursos gratuitos e pagos
   num quadro à parte, em vez de um bloco de texto corrido.
 - **Currículo em PDF:** o site lê o PDF, sugere as habilidades e a pessoa confere antes de salvar. O PDF não é guardado.
 - **Compatibilidade e cursos:** para cada vaga mostra o que a pessoa tem e o que falta, e sugere cursos para cada lacuna.
-  O catálogo tem 422 cursos para 46 habilidades, do nível iniciante ao avançado.
+  O catálogo tem 2.194 cursos para 46 habilidades, do nível iniciante ao avançado.
 - **Buscas exatas:** a busca vale por palavra inteira ("java" não traz "javascript"), ignora acentos e o filtro de
   habilidade só traz cursos que ensinam aquilo de verdade.
 - **Vagas salvas, candidaturas e alertas por e-mail:** a pessoa marca vagas com a estrela, acompanha cada candidatura (me
