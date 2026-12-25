@@ -16,6 +16,7 @@
     "cursos:validar": "tsx scripts/validar-cursos.ts",
     "cursos:gerar-coursera": "tsx scripts/gerar-cursos-coursera.ts",
     "cursos:gerar-microsoft": "tsx scripts/gerar-cursos-microsoft.ts",
+    "cursos:gerar-enap": "tsx scripts/gerar-cursos-enap.ts",
     "cursos:verificar-links": "tsx scripts/verificar-links.ts"
   },
   "dependencies": {

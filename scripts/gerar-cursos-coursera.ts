@@ -6,6 +6,7 @@
  *
  * Uso:  npm run cursos:gerar-coursera            (baixa o catálogo, ~25 mil cursos; leva alguns minutos)
  *       npm run cursos:gerar-coursera -- arq.json (usa um catálogo já baixado; o arquivo tem { courses, partners })
+ *       npm run cursos:gerar-coursera -- arq.json pt (gera `cursos-coursera-pt.ts`, só com os cursos em português)
  */
 import { readFileSync, writeFileSync } from "node:fs";
 import { HABILIDADES } from "../src/lib/dados/habilidades";
@@ -24,8 +25,10 @@ type Curso = {
 };
 type Catalogo = { courses: Curso[]; partners: Record<string, string> };
 
+const PT = process.argv[3] === "pt";
 const TOTAL_DESEJADO = 800;
-const MAXIMO_POR_INSTITUICAO = 40;
+// Em português há poucos cursos: entram todos, sem teto por instituição.
+const MAXIMO_POR_INSTITUICAO = PT ? TOTAL_DESEJADO : 40;
 const DOMINIOS = ["computer-science", "information-technology", "data-science"];
 
 async function baixar(): Promise<Catalogo> {
@@ -48,7 +51,16 @@ async function baixar(): Promise<Catalogo> {
 /** "4 weeks of study, 2-4 hours a week" -> 12; "1 hour 30 minutes" -> 2; sem informação confiável -> null. */
 export function horasDaCarga(texto: string | undefined): number | null {
   if (!texto) return null;
-  const t = texto.toLowerCase();
+  // Os cursos em português informam a carga em português: "4 semanas, de 4 a 5 horas por semana".
+  const t = texto
+    .toLowerCase()
+    .replace(/(\d)\s*(?:a|à|–|—)\s*(\d)/g, "$1-$2")
+    .replace(/(?:por|\/)\s*semana/g, " per week")
+    .replace(/semanas?/g, "weeks")
+    .replace(/horas?/g, "hours")
+    .replace(/minutos?/g, "minutes");
+  // "5 horas por semana", sem dizer quantas semanas, não dá o total.
+  if (/per week/.test(t) && !/\d+\s*weeks?/.test(t) && /semana/i.test(texto)) return null;
   const semanas = /(\d+)\s*weeks?/.exec(t);
   const porSemana = /(\d+)(?:\s*-\s*(\d+))?\s*hours?\s*(?:a|per)\s*week/.exec(t);
   if (semanas && porSemana) {
@@ -63,8 +75,8 @@ export function horasDaCarga(texto: string | undefined): number | null {
 
 /** O Coursera não informa nível. Só marcamos "iniciante" ou "avançado" quando o título diz; o resto fica "intermediário". */
 function nivelDoTitulo(titulo: string): Nivel {
-  if (/\b(introduction|intro|fundamentals?|basics?|beginners?|getting started|essentials?|foundations?|first steps|101)\b/i.test(titulo)) return "iniciante";
-  if (/\b(advanced|expert|mastering|master class|deep dive)\b/i.test(titulo)) return "avancado";
+  if (/\b(introduction|intro|fundamentals?|basics?|beginners?|getting started|essentials?|foundations?|first steps|101|introdução|fundamentos|primeiros passos|básico)\b/i.test(titulo)) return "iniciante";
+  if (/\b(advanced|expert|mastering|master class|deep dive)\b|avançad/i.test(titulo)) return "avancado";
   return "intermediario";
 }
 
@@ -90,7 +102,7 @@ async function main() {
   for (const c of catalogo.courses) {
     const dominios = (c.domainTypes ?? []).map((d) => d.domainId);
     if (!dominios.some((d) => DOMINIOS.includes(d))) continue;
-    if (!(c.primaryLanguages ?? []).includes("en")) continue;
+    if (!(c.primaryLanguages ?? []).some((l) => (PT ? l.startsWith("pt") : l === "en"))) continue;
     const titulo = limpar(c.name);
     const descricao = limpar(c.description ?? "");
     const horas = horasDaCarga(c.workload);
@@ -146,7 +158,7 @@ async function main() {
           cargaHoraria: c.horas,
           nivel: c.nivel,
           certificado: comCertificado,
-          descricao: `${resumir(c.curso.description ?? "", 220)} Em inglês.`,
+          descricao: `${resumir(c.curso.description ?? "", 220)} Em ${PT ? "português" : "inglês"}.`,
           habilidades: c.habilidades.map((s) => [s, c.nivel]),
         }) +
         ","
@@ -157,13 +169,13 @@ async function main() {
 
 /**
  * GERADO por scripts/gerar-cursos-coursera.ts a partir da API pública do Coursera. Não edite à mão: rode
- * \`npm run cursos:gerar-coursera\` para atualizar. ${escolhidos.length} cursos de tecnologia, em inglês.
+ * \`npm run cursos:gerar-coursera${PT ? " -- arq.json pt" : ""}\` para atualizar. ${escolhidos.length} cursos de tecnologia, em ${PT ? "português" : "inglês"}.
  * O Coursera não informa o nível: "iniciante" e "avançado" vêm de palavras do título; os demais ficam "intermediário".
  * A habilidade vem do título. Gratuidade e certificado mudam: confira no site antes de se inscrever.
  */
-export const CURSOS_COURSERA: CursoBase[] = [
+export const CURSOS_COURSERA${PT ? "_PT" : ""}: CursoBase[] = [
 `;
-  writeFileSync(new URL("../src/lib/dados/cursos-coursera.ts", import.meta.url), `${cabecalho}${linhas.join("\n")}\n];\n`);
+  writeFileSync(new URL(`../src/lib/dados/cursos-coursera${PT ? "-pt" : ""}.ts`, import.meta.url), `${cabecalho}${linhas.join("\n")}\n];\n`);
   console.log(`Candidatos: ${candidatos.length} · Escolhidos: ${escolhidos.length} · Instituições: ${porInstituicao.size}`);
 }
 
