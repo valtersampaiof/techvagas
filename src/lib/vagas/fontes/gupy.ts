@@ -11,13 +11,13 @@ import type { FonteExterna, VagaExterna } from "../tipos";
  * ATENÇÃO: não existe API pública oficial para candidatos. Usamos o mesmo endereço que a busca do
  * próprio site (portal.gupy.io) usa no navegador. O robots.txt do portal permite o acesso, mas isso é
  * não oficial: pode mudar ou ser bloqueado a qualquer momento. Por isso:
- *  - o volume é moderado e há pausa entre as chamadas (~130 por execução, a maioria de uma página só);
+ *  - o volume é moderado e há pausa entre as chamadas (~120 por execução, a maioria de uma página só);
  *  - nos identificamos no User-Agent;
  *  - cada vaga mostra a fonte e leva de volta à página original na Gupy.
  */
 const ENDERECO = "https://portal.gupy.io/api/job-search/jobs";
 const POR_PAGINA = 50;
-const MAX_PAGINAS = 2; // até 100 vagas (as mais recentes) por busca; a Gupy não devolve mais que isso por termo
+const MAX_PAGINAS = 8; // até 400 por busca (as mais recentes); a busca para antes quando os resultados acabam
 
 const ESTAGIO = "vacancy_type_internship";
 const TRAINEE = "vacancy_type_trainee";
@@ -26,7 +26,7 @@ const PJ = "vacancy_legal_entity";
 
 type Busca = { termo: string; tipo?: string };
 
-/** Funções de TI de todos os níveis. A Gupy devolve no máximo 100 vagas por busca, então vários termos cobrem mais. */
+/** Funções de TI de todos os níveis. A busca da Gupy só casa com o que foi digitado, então vários termos cobrem mais. */
 const TERMOS_DE_TI = [
   "desenvolvedor", "desenvolvedor java", "desenvolvedor python", "desenvolvedor .net", "desenvolvedor php", "desenvolvedor node",
   "desenvolvedor react", "desenvolvedor angular", "desenvolvedor mobile", "desenvolvedor full stack", "desenvolvedor front-end",
@@ -38,17 +38,20 @@ const TERMOS_DE_TI = [
   "qa", "analista de testes", "automação de testes",
   "scrum master", "product owner", "gerente de ti", "coordenador de ti", "gerente de projetos de ti",
   "sap", "protheus", "ux designer", "rpa", "tecnologia da informação", "ti",
+  "programador", "engenharia de software", "sistemas", "dados", "inteligência artificial", "analista funcional",
+  "analista de requisitos", "analista de integração", "arquiteto de soluções", "salesforce", "android", "noc", "soc",
+  "técnico de informática", "agilista", "product manager", "gerente de produto", "product designer",
 ];
 
 const BUSCAS: Busca[] = [
   // Estágio e trainee (as buscas que o site já fazia)
-  ...["tecnologia", "ti", "desenvolvedor", "dados", "suporte", "infraestrutura", "sistemas", "segurança da informação", "redes", "testes", "programação"]
+  ...["tecnologia", "ti", "desenvolvedor", "dados", "suporte", "infraestrutura", "sistemas", "segurança da informação", "redes", "testes", "programação", "software"]
     .map((termo) => ({ termo, tipo: ESTAGIO })),
   ...["tecnologia", "ti", "desenvolvedor", "dados"].map((termo) => ({ termo, tipo: TRAINEE })),
   // Vagas efetivas (CLT) de todos os níveis
   ...TERMOS_DE_TI.map((termo) => ({ termo, tipo: EFETIVO })),
   // Vagas PJ (pessoa jurídica): há bem menos, então poucos termos bastam
-  ...["desenvolvedor", "engenheiro de software", "analista de sistemas", "analista de dados", "devops", "suporte", "segurança da informação", "qa", "ti"]
+  ...["desenvolvedor", "engenheiro de software", "analista de sistemas", "analista de dados", "devops", "suporte", "segurança da informação", "qa", "ti", "analista", "consultor", "dados"]
     .map((termo) => ({ termo, tipo: PJ })),
 ];
 

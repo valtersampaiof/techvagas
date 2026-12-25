@@ -197,11 +197,13 @@ describe("converterAshby", () => {
           { ...base, id: "d", location: "Remote", address: { postalAddress: { addressCountry: "Brazil" } } },
           { ...base, id: "e", location: "Mexico City", secondaryLocations: [{ location: "São Paulo, SP" }] },
           { ...base, id: "f", location: "São Paulo", isListed: false },
+          { ...base, id: "g", location: "Romania", secondaryLocations: [{ location: "Brazil" }] },
         ],
       },
       nubank,
     );
-    expect(r.map((v) => v.idExterno)).toEqual(["857cd146", "d", "e"]);
+    expect(r.map((v) => v.idExterno)).toEqual(["857cd146", "d", "e", "g"]);
+    expect(r[3].cidade).toBe("Brazil");
     expect(r[0]).toMatchObject({ origem: "carreira:ashby:nubank", empresa: "Nubank", cidade: "São Paulo", modalidade: "hibrido", rotulos: ["Intern"], setor: "Engineer · Dados" });
     expect(r[0].publicadaEm).toEqual(new Date("2026-10-01T12:00:00Z"));
   });

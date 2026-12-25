@@ -185,10 +185,10 @@ describe("buscarPaginas", () => {
   }
 
   it("pede a segunda página só quando a primeira veio cheia, e para no máximo de páginas", async () => {
-    simular([50, 50, 50]);
+    simular(Array(9).fill(50));
     const r = await buscarPaginas({ termo: "ti", tipo: "vacancy_type_internship" });
-    expect(urls.map((u) => u.searchParams.get("offset"))).toEqual(["0", "50"]);
-    expect(r).toHaveLength(100);
+    expect(urls.map((u) => u.searchParams.get("offset"))).toEqual(["0", "50", "100", "150", "200", "250", "300", "350"]);
+    expect(r).toHaveLength(400);
   }, 20_000);
 
   it("não pede mais páginas quando acabaram os resultados", async () => {
